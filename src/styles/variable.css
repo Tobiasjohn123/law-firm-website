@@ -1,0 +1,23 @@
+:root {
+  /* Dark Premium Colors */
+  --law-navy: #0A0F1A;
+  --law-navy-light: #141C2C;
+  --law-navy-dark: #05080F;
+  --law-gold: #D4AF37;
+  --law-gold-light: #E8C860;
+  --law-gold-dark: #B8962E;
+  --law-cream: #F5F0E8;
+  --law-gray: #8B8E96;
+  --law-gray-light: #2A2D35;
+  --law-gray-dark: #4A4D54;
+  --law-white: #FFFFFF;
+  --law-black: #000000;
+  
+  --font-serif: 'Playfair Display', 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  --navbar-height: 80px;
+  --section-padding: 100px;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.6s ease;
+}
