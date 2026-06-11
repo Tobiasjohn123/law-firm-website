@@ -1,34 +1,68 @@
 @import '../styles/variable.css';
 
+/* 
+  KINETIC MINIMALISTIC FLOATING PILL NAVBAR
+  Aligns Vanguard Juris with the premium "Ember & Grain" design.
+*/
+
+/* 
+  Outer wrapper spans the full width and acts as a flex layout centerer.
+  By leaving this wrapper at full-width, Framer Motion's y-slide entrance animation 
+  works perfectly without conflicting with translate centering!
+*/
 .navbar-wrapper {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 1000;
-  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-  padding: 1rem 2rem;
+  padding: 24px 0 0; /* Creates the top floating margin */
   background: transparent;
+  display: flex;
+  justify-content: center;
+  pointer-events: none; /* Allows clicks to pass through transparent areas */
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
+/* 
+  When scrolled, we pull the floating capsule slightly closer to the top 
+  and adjust the spacing dynamically.
+*/
 .navbar-wrapper.navbar-scrolled {
-  background: rgba(10, 15, 26, 0.92);
+  padding-top: 14px;
+}
+
+/* 
+  The floating pill capsule containing all navigation items.
+*/
+.navbar-inner {
+  width: 90%;
+  max-width: 1200px;
+  background: rgba(10, 15, 26, 0.45);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
-  padding: 0.7rem 2rem;
-}
-
-.navbar-inner {
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: 100px; /* Pill Shape */
+  padding: 0.65rem 2.2rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 1280px;
-  margin: 0 auto;
-  gap: 1rem;
+  gap: 1.5rem;
+  pointer-events: auto; /* Restores interactions inside the capsule */
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  box-sizing: border-box;
 }
 
+/* Scrolled state for the floating capsule */
+.navbar-wrapper.navbar-scrolled .navbar-inner {
+  background: rgba(8, 12, 20, 0.85);
+  border-color: rgba(212, 175, 55, 0.3);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 15px rgba(212, 175, 55, 0.08);
+  padding: 0.5rem 1.8rem;
+}
+
+/* --- LOGO STYLING --- */
 .navbar-logo {
   text-decoration: none;
   flex-shrink: 0;
@@ -37,11 +71,11 @@
 .logo-container {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.6rem;
 }
 
 .logo-icon {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   animation: floatIcon 3s ease-in-out infinite;
 }
 
@@ -57,27 +91,33 @@
 
 .logo-main {
   font-family: 'Playfair Display', serif;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: #FFFFFF;
   white-space: nowrap;
   letter-spacing: 0.06em;
+  transition: text-shadow 0.3s ease;
+}
+
+.navbar-logo:hover .logo-main {
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
 }
 
 .logo-gold { color: #D4AF37; }
 
 .logo-tagline {
-  font-size: 0.45rem;
+  font-size: 0.42rem;
   letter-spacing: 0.18em;
   color: rgba(212, 175, 55, 0.7);
   text-transform: uppercase;
   white-space: nowrap;
 }
 
+/* --- DESKTOP NAV LINKS --- */
 .navbar-desktop {
   display: flex;
   align-items: center;
-  gap: 0.15rem;
+  gap: 0.5rem;
 }
 
 .nav-item-wrapper {
@@ -90,70 +130,84 @@
   font-weight: 500;
   color: rgba(255, 255, 255, 0.8);
   text-decoration: none;
-  padding: 0.5rem 0.9rem;
+  padding: 0.5rem 1rem;
   position: relative;
-  transition: color 0.25s ease;
+  transition: color 0.3s ease, transform 0.3s ease;
   white-space: nowrap;
   display: block;
 }
 
-.nav-link-premium:hover { color: #D4AF37; }
+.nav-link-premium:hover {
+  color: #D4AF37;
+  transform: translateY(-1px);
+}
 
+.nav-link-premium.active {
+  color: #D4AF37;
+  font-weight: 600;
+}
+
+/* 
+  KINETIC SPRING DOT ACCENT
+  Pops and stretches elastically when active or hovered.
+*/
 .nav-gold-dot {
   position: absolute;
-  bottom: 2px;
+  bottom: -1px;
   left: 50%;
   width: 4px;
   height: 4px;
   background: #D4AF37;
   border-radius: 50%;
   transform: translateX(-50%) scale(0);
-  transition: transform 0.25s cubic-bezier(0.34, 1.2, 0.64, 1);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
   box-shadow: 0 0 6px rgba(212, 175, 55, 0.6);
 }
 
 .nav-link-premium.active .nav-gold-dot,
 .nav-link-premium:hover .nav-gold-dot {
-  transform: translateX(-50%) scale(1);
+  transform: translateX(-50%) scale(1.4);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.9), 0 0 15px rgba(212, 175, 55, 0.5);
 }
 
-.nav-link-premium.active { color: #D4AF37; }
-
+/* --- PREMIUM CTA BUTTON --- */
 .navbar-cta {
   background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.05));
   color: #D4AF37;
   border: 1px solid rgba(212, 175, 55, 0.4);
-  padding: 0.5rem 1.3rem;
+  padding: 0.55rem 1.4rem;
   border-radius: 40px;
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: all 0.25s ease;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
   font-family: 'Inter', sans-serif;
 }
 
 .navbar-cta:hover {
   background: rgba(212, 175, 55, 0.22);
   border-color: #D4AF37;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.2);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
+  transform: translateY(-1px);
 }
 
+/* --- MOBILE TOGGLE BUTTON (HAMBURGER) --- */
 .mobile-toggle {
   display: none;
   flex-direction: column;
   justify-content: space-between;
-  width: 24px;
-  height: 18px;
+  width: 22px;
+  height: 16px;
   background: transparent;
   border: none;
   cursor: pointer;
   flex-shrink: 0;
   padding: 0;
+  z-index: 1001; /* Ensure button sits above the menu overlay */
 }
 
 .mobile-toggle span {
@@ -161,25 +215,34 @@
   height: 2px;
   background: #FFFFFF;
   border-radius: 2px;
-  transition: all 0.28s ease;
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
   display: block;
 }
 
+/* Kinetic cross animation when opened */
 .mobile-toggle.open span:nth-child(1) {
-  transform: translateY(8px) rotate(45deg);
-  background: #D4AF37;
-}
-.mobile-toggle.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-.mobile-toggle.open span:nth-child(3) {
-  transform: translateY(-8px) rotate(-45deg);
+  transform: translateY(7px) rotate(45deg);
   background: #D4AF37;
 }
 
+.mobile-toggle.open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.mobile-toggle.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+  background: #D4AF37;
+}
+
+/* --- MOBILE MENU OVERLAY --- */
 .mobile-menu-overlay {
   position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100vh;
-  background: rgba(8, 12, 20, 0.98);
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(8, 12, 20, 0.96);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   z-index: 998;
@@ -193,41 +256,51 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
-  padding: 2rem;
+  gap: 0.6rem;
+  padding: 3rem 2rem;
   width: 100%;
 }
 
 .mobile-menu-logo {
   font-family: 'Playfair Display', serif;
-  font-size: 1.1rem;
+  font-size: 1.3rem;
   font-weight: 700;
-  color: #fff;
+  color: #FFFFFF;
   letter-spacing: 0.08em;
   margin-bottom: 2rem;
 }
 
 .mobile-menu-logo span { color: #D4AF37; }
 
+/* Mobile Menu Navigation Links */
 .mobile-nav-link {
   font-family: 'Playfair Display', serif;
-  font-size: 2rem;
+  font-size: 1.8rem;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.7);
   text-decoration: none;
-  transition: color 0.2s ease;
-  padding: 0.4rem 0;
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  padding: 0.5rem 0;
   letter-spacing: 0.02em;
+  display: block;
+  text-align: center;
 }
 
-.mobile-nav-link:hover { color: #fff; }
-.mobile-nav-link.active { color: #D4AF37; }
+.mobile-nav-link:hover,
+.mobile-nav-link.active {
+  color: #D4AF37;
+  transform: scale(1.05);
+}
+
+.mobile-nav-link.active {
+  text-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+}
 
 .mobile-menu-divider {
   width: 40px;
   height: 1px;
   background: rgba(212, 175, 55, 0.3);
-  margin: 1rem 0;
+  margin: 1.5rem 0;
 }
 
 .mobile-cta {
@@ -236,49 +309,77 @@
   border: 1px solid rgba(212, 175, 55, 0.35);
   padding: 0.8rem 2.2rem;
   border-radius: 40px;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  margin-top: 1.5rem;
   cursor: pointer;
   font-family: 'Inter', sans-serif;
-  transition: all 0.25s ease;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .mobile-cta:hover {
   background: rgba(212, 175, 55, 0.2);
   border-color: #D4AF37;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
 }
 
-/* === RESPONSIVE === */
+/* === RESPONSIVE LAYOUT QUERIES === */
+
+/* Tablets */
 @media (max-width: 1150px) {
+  .navbar-inner {
+    width: 92%;
+    padding: 0.6rem 1.8rem;
+  }
   .nav-link-premium {
-    font-size: 0.75rem;
-    padding: 0.5rem 0.6rem;
+    font-size: 0.78rem;
+    padding: 0.4rem 0.75rem;
   }
   .navbar-cta {
-    font-size: 0.6rem;
-    padding: 0.45rem 1rem;
+    font-size: 0.64rem;
+    padding: 0.5rem 1.1rem;
   }
 }
 
+/* Smaller Tablets & Mobile view transition */
 @media (max-width: 950px) {
   .navbar-desktop { display: none; }
   .navbar-cta { display: none; }
   .mobile-toggle { display: flex; }
-  .navbar-wrapper { padding: 1rem 1.2rem; }
-  .navbar-wrapper.navbar-scrolled { padding: 0.7rem 1.2rem; }
+  
+  .navbar-wrapper {
+    padding-top: 16px;
+  }
+  
+  .navbar-inner {
+    width: 94%;
+    padding: 0.65rem 1.4rem;
+    border-radius: 30px; /* Slimmer border-radius for mobile capsule */
+  }
+  
+  .navbar-wrapper.navbar-scrolled {
+    padding-top: 10px;
+  }
+  
+  .navbar-wrapper.navbar-scrolled .navbar-inner {
+    padding: 0.55rem 1.2rem;
+  }
 }
 
+/* Mobile Devices */
 @media (max-width: 600px) {
-  .navbar-wrapper { padding: 0.9rem 1rem; }
+  .navbar-inner {
+    width: 95%;
+    padding: 0.6rem 1.2rem;
+  }
   .logo-main { font-size: 0.95rem; }
-  .logo-icon { font-size: 1.3rem; }
+  .logo-icon { font-size: 1.25rem; }
   .logo-tagline { font-size: 0.4rem; }
 }
 
+/* Extremely Small Mobile Screens */
 @media (max-width: 380px) {
   .logo-tagline { display: none; }
-  .logo-main { font-size: 0.85rem; }
+  .logo-main { font-size: 0.88rem; }
 }
