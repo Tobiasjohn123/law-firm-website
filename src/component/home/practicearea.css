@@ -1,0 +1,581 @@
+/* ============================================
+   PRACTICE AREAS SECTION - PREMIUM DESIGN
+   ============================================ */
+
+.practice-areas-section {
+  position: relative;
+  width: 100%;
+  padding: 120px 0;
+  overflow: hidden;
+}
+
+/* ========== BACKGROUND LAYERS ========== */
+
+.practice-bg-base {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #0A0F1A;
+  z-index: 0;
+}
+
+.practice-bg-gradient-1 {
+  position: absolute;
+  top: -30%;
+  left: -20%;
+  width: 140%;
+  height: 140%;
+  background: radial-gradient(ellipse at 30% 40%, #111827 0%, #0A0F1A 100%);
+  z-index: 1;
+}
+
+.practice-bg-gradient-2 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 70% 80%, rgba(30, 40, 60, 0.4) 0%, transparent 60%);
+  z-index: 1;
+}
+
+.practice-bg-gold-glow {
+  position: absolute;
+  top: 20%;
+  right: -10%;
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(ellipse at 80% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+  z-index: 1;
+  animation: goldGlowPulse 8s ease-in-out infinite;
+}
+
+@keyframes goldGlowPulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.practice-bg-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ========== SECTION HEADER ========== */
+
+.practice-header {
+  text-align: center;
+  margin-bottom: 70px;
+  position: relative;
+  z-index: 10;
+}
+
+.practice-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 1.2rem;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 768px) {
+  .practice-title {
+    font-size: 3.8rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .practice-title {
+    font-size: 4.2rem;
+  }
+}
+
+.practice-title-gold {
+  color: #D4AF37;
+  position: relative;
+  display: inline-block;
+  text-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+}
+
+.practice-gold-line {
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #D4AF37, #E8C860, #D4AF37);
+  margin: 0 auto 1.5rem;
+  border-radius: 3px;
+}
+
+.practice-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.65);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+@media (min-width: 768px) {
+  .practice-subtitle {
+    font-size: 1.1rem;
+  }
+}
+
+/* ========== GRID LAYOUT ========== */
+
+.practice-grid {
+  position: relative;
+  z-index: 10;
+  margin: 0 -15px;
+}
+
+.practice-col {
+  padding: 0 15px;
+  margin-bottom: 30px;
+}
+
+/* ========== PREMIUM GLASS CARD ========== */
+
+.practice-card {
+  position: relative;
+  background: rgba(15, 22, 36, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 28px;
+  padding: 2.2rem;
+  border: 1px solid rgba(212, 175, 55, 0.12);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  overflow: hidden;
+  cursor: pointer;
+  height: 100%;
+  transform-style: preserve-3d;
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+}
+
+@media (min-width: 768px) {
+  .practice-card {
+    padding: 2.5rem;
+  }
+}
+
+.practice-card:hover {
+  border-color: rgba(212, 175, 55, 0.35);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+  background: rgba(18, 26, 42, 0.8);
+}
+
+/* Card Gold Top Border */
+.practice-card-gold-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #D4AF37, #E8C860, #D4AF37);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.practice-card:hover .practice-card-gold-top {
+  transform: scaleX(1);
+}
+
+/* Card Glass Overlay */
+.practice-card-glass-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.06) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.practice-card:hover .practice-card-glass-overlay {
+  opacity: 1;
+}
+
+/* Card Icon */
+.practice-card-icon-wrapper {
+  position: relative;
+  margin-bottom: 1.5rem;
+  z-index: 2;
+}
+
+.practice-card-icon {
+  font-size: 2.5rem;
+  color: #D4AF37;
+  display: inline-block;
+  filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.3));
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 768px) {
+  .practice-card-icon {
+    font-size: 3rem;
+  }
+}
+
+.practice-card-icon-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70px;
+  height: 70px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.practice-card:hover .practice-card-icon-glow {
+  opacity: 1;
+}
+
+/* Card Title */
+.practice-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 0.8rem;
+  position: relative;
+  z-index: 2;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 768px) {
+  .practice-card-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* Card Description */
+.practice-card-description {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.65;
+  margin-bottom: 1.3rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* Card Features */
+.practice-card-features {
+  margin-bottom: 1.6rem;
+  position: relative;
+  z-index: 2;
+}
+
+.practice-card-feature {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.7rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.practice-card-feature-dot {
+  width: 5px;
+  height: 5px;
+  background: #D4AF37;
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(212, 175, 55, 0.5);
+}
+
+/* Card Button */
+.practice-card-button {
+  background: transparent;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: #D4AF37;
+  padding: 0.7rem 1.3rem;
+  border-radius: 50px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  justify-content: center;
+}
+
+.practice-card-button-arrow {
+  font-size: 0.7rem;
+  transition: transform 0.25s ease;
+}
+
+.practice-card-button:hover {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: #D4AF37;
+}
+
+.practice-card-button:hover .practice-card-button-arrow {
+  transform: translateX(5px);
+}
+
+/* Corner Accents */
+.practice-card-corner-tr {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50px;
+  height: 50px;
+  border-top: 2px solid rgba(212, 175, 55, 0.25);
+  border-right: 2px solid rgba(212, 175, 55, 0.25);
+  border-radius: 0 24px 0 0;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.practice-card-corner-bl {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 50px;
+  height: 50px;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.25);
+  border-left: 2px solid rgba(212, 175, 55, 0.25);
+  border-radius: 0 0 0 24px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.practice-card:hover .practice-card-corner-tr,
+.practice-card:hover .practice-card-corner-bl {
+  opacity: 1;
+}
+
+/* Card Shine Effect */
+.practice-card-shine {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.practice-card:hover .practice-card-shine {
+  opacity: 1;
+}
+
+/* ========== FOOTER CTA ========== */
+
+.practice-footer {
+  text-align: center;
+  margin-top: 60px;
+  position: relative;
+  z-index: 10;
+}
+
+.practice-footer-button {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.03) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: #D4AF37;
+  padding: 0.9rem 2.2rem;
+  border-radius: 60px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.practice-footer-button:hover {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: #D4AF37;
+  transform: translateY(-3px);
+  gap: 1.1rem;
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15);
+}
+
+.practice-footer-arrow {
+  font-size: 0.75rem;
+  transition: transform 0.25s ease;
+}
+
+.practice-footer-button:hover .practice-footer-arrow {
+  transform: translateX(5px);
+}
+
+/* ========== RESPONSIVE BREAKPOINTS ========== */
+
+/* 1200px - Large Desktop */
+@media (max-width: 1200px) {
+  .practice-areas-section {
+    padding: 100px 0;
+  }
+  .practice-title {
+    font-size: 3.5rem;
+  }
+}
+
+/* 992px - Tablet Landscape */
+@media (max-width: 992px) {
+  .practice-areas-section {
+    padding: 80px 0;
+  }
+  .practice-title {
+    font-size: 3rem;
+  }
+  .practice-subtitle {
+    font-size: 0.95rem;
+    padding: 0 1rem;
+  }
+}
+
+/* 768px - Tablet Portrait */
+@media (max-width: 768px) {
+  .practice-areas-section {
+    padding: 70px 0;
+  }
+  .practice-header {
+    margin-bottom: 50px;
+  }
+  .practice-title {
+    font-size: 2.5rem;
+  }
+  .practice-subtitle {
+    font-size: 0.9rem;
+  }
+  .practice-card {
+    padding: 1.8rem;
+  }
+  .practice-card-icon {
+    font-size: 2.2rem;
+  }
+  .practice-card-title {
+    font-size: 1.25rem;
+  }
+  .practice-card-description {
+    font-size: 0.8rem;
+  }
+  .practice-card-feature {
+    font-size: 0.7rem;
+  }
+}
+
+/* 576px - Mobile Large */
+@media (max-width: 576px) {
+  .practice-areas-section {
+    padding: 60px 0;
+  }
+  .practice-header {
+    margin-bottom: 40px;
+  }
+  .practice-title {
+    font-size: 2rem;
+  }
+  .practice-gold-line {
+    width: 60px;
+  }
+  .practice-subtitle {
+    font-size: 0.85rem;
+  }
+  .practice-card {
+    padding: 1.5rem;
+  }
+  .practice-card-icon {
+    font-size: 2rem;
+  }
+  .practice-card-title {
+    font-size: 1.15rem;
+  }
+  .practice-card-button {
+    padding: 0.6rem 1rem;
+    font-size: 0.6rem;
+  }
+  .practice-footer-button {
+    padding: 0.7rem 1.8rem;
+    font-size: 0.65rem;
+  }
+}
+
+/* 380px - Mobile Small */
+@media (max-width: 380px) {
+  .practice-areas-section {
+    padding: 50px 0;
+  }
+  .practice-title {
+    font-size: 1.6rem;
+  }
+  .practice-subtitle {
+    font-size: 0.8rem;
+  }
+  .practice-card {
+    padding: 1.2rem;
+  }
+  .practice-card-icon {
+    font-size: 1.8rem;
+  }
+  .practice-card-title {
+    font-size: 1rem;
+  }
+  .practice-card-description {
+    font-size: 0.75rem;
+  }
+  .practice-card-features {
+    margin-bottom: 1.2rem;
+  }
+  .practice-card-feature {
+    font-size: 0.65rem;
+    gap: 0.5rem;
+  }
+  .practice-card-feature-dot {
+    width: 4px;
+    height: 4px;
+  }
+  .practice-card-button {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.55rem;
+  }
+  .practice-footer-button {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.6rem;
+  }
+}

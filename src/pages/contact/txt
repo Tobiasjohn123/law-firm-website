@@ -1,0 +1,3 @@
+import { supabase } from '../../lib/supabase';
+import '../contact/contact.css';
+@import '../styles/variable.css';

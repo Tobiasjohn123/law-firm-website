@@ -1,68 +1,60 @@
 @import '../styles/variable.css';
 
-/* 
-  KINETIC MINIMALISTIC FLOATING PILL NAVBAR
-  Aligns Vanguard Juris with the premium "Ember & Grain" design.
-*/
+/* ============================================
+   VANGUARD JURIS — GLASSY KINETIC NAVBAR
+   Highly Transparent · Glass Morphism · Animated
+   ============================================ */
 
-/* 
-  Outer wrapper spans the full width and acts as a flex layout centerer.
-  By leaving this wrapper at full-width, Framer Motion's y-slide entrance animation 
-  works perfectly without conflicting with translate centering!
-*/
+/* ----- NAVBAR WRAPPER ----- */
 .navbar-wrapper {
   position: fixed;
-  top: 0;
+  top: 20px;
   left: 0;
   width: 100%;
   z-index: 1000;
-  padding: 24px 0 0; /* Creates the top floating margin */
+  padding: 0;
   background: transparent;
   display: flex;
   justify-content: center;
-  pointer-events: none; /* Allows clicks to pass through transparent areas */
-  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  pointer-events: none;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* 
-  When scrolled, we pull the floating capsule slightly closer to the top 
-  and adjust the spacing dynamically.
-*/
 .navbar-wrapper.navbar-scrolled {
-  padding-top: 14px;
+  top: 0;
 }
 
-/* 
-  The floating pill capsule containing all navigation items.
-*/
+/* ----- NAVBAR INNER (GLASS PILL - HIGHLY TRANSPARENT) ----- */
 .navbar-inner {
   width: 90%;
-  max-width: 1200px;
-  background: rgba(10, 15, 26, 0.45);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(212, 175, 55, 0.15);
-  border-radius: 100px; /* Pill Shape */
-  padding: 0.65rem 2.2rem;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  max-width: 1280px;
+  background: rgba(10, 15, 26, 0.2);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(212, 175, 55, 0.12);
+  border-radius: 80px;
+  padding: 0.65rem 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1.5rem;
-  pointer-events: auto; /* Restores interactions inside the capsule */
-  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  gap: 1rem;
+  pointer-events: auto;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
   box-sizing: border-box;
 }
 
-/* Scrolled state for the floating capsule */
 .navbar-wrapper.navbar-scrolled .navbar-inner {
-  background: rgba(8, 12, 20, 0.85);
-  border-color: rgba(212, 175, 55, 0.3);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 15px rgba(212, 175, 55, 0.08);
+  background: rgba(10, 15, 26, 0.65);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-color: rgba(212, 175, 55, 0.2);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
   padding: 0.5rem 1.8rem;
+  border-radius: 0 0 40px 40px;
 }
 
-/* --- LOGO STYLING --- */
+/* ----- LOGO WITH KINETIC FLOAT ----- */
 .navbar-logo {
   text-decoration: none;
   flex-shrink: 0;
@@ -75,11 +67,13 @@
 }
 
 .logo-icon {
-  font-size: 1.4rem;
-  animation: floatIcon 3s ease-in-out infinite;
+  font-size: 1.5rem;
+  color: #D4AF37;
+  animation: kineticFloat 3s ease-in-out infinite;
+  display: inline-block;
 }
 
-@keyframes floatIcon {
+@keyframes kineticFloat {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-3px); }
 }
@@ -95,29 +89,27 @@
   font-weight: 700;
   color: #FFFFFF;
   white-space: nowrap;
-  letter-spacing: 0.06em;
-  transition: text-shadow 0.3s ease;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.2);
 }
 
-.navbar-logo:hover .logo-main {
-  text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+.logo-gold {
+  color: #D4AF37;
 }
-
-.logo-gold { color: #D4AF37; }
 
 .logo-tagline {
-  font-size: 0.42rem;
-  letter-spacing: 0.18em;
+  font-size: 0.4rem;
+  letter-spacing: 0.15em;
   color: rgba(212, 175, 55, 0.7);
   text-transform: uppercase;
   white-space: nowrap;
 }
 
-/* --- DESKTOP NAV LINKS --- */
+/* ----- DESKTOP NAV LINKS (KINETIC) ----- */
 .navbar-desktop {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.1rem;
 }
 
 .nav-item-wrapper {
@@ -128,18 +120,18 @@
   font-family: 'Inter', sans-serif;
   font-size: 0.82rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.85);
   text-decoration: none;
   padding: 0.5rem 1rem;
   position: relative;
-  transition: color 0.3s ease, transform 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
   white-space: nowrap;
   display: block;
 }
 
 .nav-link-premium:hover {
   color: #D4AF37;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .nav-link-premium.active {
@@ -147,67 +139,65 @@
   font-weight: 600;
 }
 
-/* 
-  KINETIC SPRING DOT ACCENT
-  Pops and stretches elastically when active or hovered.
-*/
+/* ----- KINETIC GOLD DOT (Spring Effect) ----- */
 .nav-gold-dot {
   position: absolute;
-  bottom: -1px;
+  bottom: -2px;
   left: 50%;
-  width: 4px;
-  height: 4px;
+  width: 5px;
+  height: 5px;
   background: #D4AF37;
   border-radius: 50%;
   transform: translateX(-50%) scale(0);
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
-  box-shadow: 0 0 6px rgba(212, 175, 55, 0.6);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
 }
 
 .nav-link-premium.active .nav-gold-dot,
 .nav-link-premium:hover .nav-gold-dot {
-  transform: translateX(-50%) scale(1.4);
-  box-shadow: 0 0 10px rgba(212, 175, 55, 0.9), 0 0 15px rgba(212, 175, 55, 0.5);
+  transform: translateX(-50%) scale(1.2);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.8);
 }
 
-/* --- PREMIUM CTA BUTTON --- */
+/* ----- CTA BUTTON (Glassy) ----- */
 .navbar-cta {
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.05));
+  background: rgba(212, 175, 55, 0.08);
   color: #D4AF37;
-  border: 1px solid rgba(212, 175, 55, 0.4);
-  padding: 0.55rem 1.4rem;
-  border-radius: 40px;
-  font-size: 0.68rem;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 0.45rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.65rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
   font-family: 'Inter', sans-serif;
+  backdrop-filter: blur(4px);
 }
 
 .navbar-cta:hover {
-  background: rgba(212, 175, 55, 0.22);
+  background: rgba(212, 175, 55, 0.18);
   border-color: #D4AF37;
-  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.15);
 }
 
-/* --- MOBILE TOGGLE BUTTON (HAMBURGER) --- */
+/* ----- MOBILE TOGGLE (Kinetic) ----- */
 .mobile-toggle {
   display: none;
   flex-direction: column;
   justify-content: space-between;
-  width: 22px;
-  height: 16px;
+  width: 24px;
+  height: 18px;
   background: transparent;
   border: none;
   cursor: pointer;
   flex-shrink: 0;
   padding: 0;
-  z-index: 1001; /* Ensure button sits above the menu overlay */
+  z-index: 1001;
 }
 
 .mobile-toggle span {
@@ -215,13 +205,12 @@
   height: 2px;
   background: #FFFFFF;
   border-radius: 2px;
-  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
   display: block;
 }
 
-/* Kinetic cross animation when opened */
 .mobile-toggle.open span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
+  transform: translateY(8px) rotate(45deg);
   background: #D4AF37;
 }
 
@@ -231,155 +220,225 @@
 }
 
 .mobile-toggle.open span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+  transform: translateY(-8px) rotate(-45deg);
   background: #D4AF37;
 }
 
-/* --- MOBILE MENU OVERLAY --- */
+/* ----- MOBILE MENU OVERLAY (Glassy) ----- */
 .mobile-menu-overlay {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
-  background: rgba(8, 12, 20, 0.96);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  z-index: 998;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: rgba(10, 15, 26, 0.92);
+  backdrop-filter: blur(30px) saturate(200%);
+  -webkit-backdrop-filter: blur(30px) saturate(200%);
+  z-index: 999;
+  padding-top: 110px;
   overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .mobile-menu-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.6rem;
-  padding: 3rem 2rem;
+  gap: 0.8rem;
+  padding: 2rem;
   width: 100%;
+  max-width: 400px;
 }
 
 .mobile-menu-logo {
   font-family: 'Playfair Display', serif;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: #FFFFFF;
   letter-spacing: 0.08em;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
-.mobile-menu-logo span { color: #D4AF37; }
+.mobile-menu-logo span {
+  color: #D4AF37;
+}
 
-/* Mobile Menu Navigation Links */
 .mobile-nav-link {
   font-family: 'Playfair Display', serif;
-  font-size: 1.8rem;
+  font-size: 1.6rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.75);
   text-decoration: none;
-  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
   padding: 0.5rem 0;
   letter-spacing: 0.02em;
   display: block;
   text-align: center;
+  width: 100%;
 }
 
 .mobile-nav-link:hover,
 .mobile-nav-link.active {
   color: #D4AF37;
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
 .mobile-nav-link.active {
-  text-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
-}
-
-.mobile-menu-divider {
-  width: 40px;
-  height: 1px;
-  background: rgba(212, 175, 55, 0.3);
-  margin: 1.5rem 0;
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
 }
 
 .mobile-cta {
   background: rgba(212, 175, 55, 0.1);
   color: #D4AF37;
-  border: 1px solid rgba(212, 175, 55, 0.35);
-  padding: 0.8rem 2.2rem;
-  border-radius: 40px;
-  font-size: 0.72rem;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 0.7rem 1.8rem;
+  border-radius: 50px;
+  font-size: 0.7rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   cursor: pointer;
   font-family: 'Inter', sans-serif;
-  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+  width: 100%;
+  max-width: 220px;
 }
 
 .mobile-cta:hover {
   background: rgba(212, 175, 55, 0.2);
   border-color: #D4AF37;
-  box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+  transform: translateY(-2px);
 }
 
-/* === RESPONSIVE LAYOUT QUERIES === */
+/* ============================================
+   RESPONSIVE BREAKPOINTS
+   ============================================ */
 
-/* Tablets */
-@media (max-width: 1150px) {
+/* 1200px */
+@media (max-width: 1200px) {
   .navbar-inner {
     width: 92%;
-    padding: 0.6rem 1.8rem;
+    padding: 0.6rem 1.5rem;
   }
-  .nav-link-premium {
-    font-size: 0.78rem;
-    padding: 0.4rem 0.75rem;
+}
+
+/* 992px */
+@media (max-width: 992px) {
+  .navbar-desktop {
+    display: none;
   }
   .navbar-cta {
-    font-size: 0.64rem;
-    padding: 0.5rem 1.1rem;
+    display: none;
+  }
+  .mobile-toggle {
+    display: flex;
+  }
+  .navbar-wrapper {
+    top: 15px;
+  }
+  .navbar-wrapper.navbar-scrolled {
+    top: 0;
+  }
+  .navbar-inner {
+    width: 92%;
+    padding: 0.5rem 1.2rem;
+    border-radius: 60px;
+  }
+  .navbar-wrapper.navbar-scrolled .navbar-inner {
+    padding: 0.45rem 1rem;
+    border-radius: 0 0 30px 30px;
+  }
+  .logo-main {
+    font-size: 0.9rem;
+  }
+  .logo-icon {
+    font-size: 1.2rem;
+  }
+  .logo-tagline {
+    font-size: 0.35rem;
+  }
+  .mobile-nav-link {
+    font-size: 1.4rem;
   }
 }
 
-/* Smaller Tablets & Mobile view transition */
-@media (max-width: 950px) {
-  .navbar-desktop { display: none; }
-  .navbar-cta { display: none; }
-  .mobile-toggle { display: flex; }
-  
+/* 768px */
+@media (max-width: 768px) {
   .navbar-wrapper {
-    padding-top: 16px;
+    top: 12px;
   }
-  
   .navbar-inner {
     width: 94%;
-    padding: 0.65rem 1.4rem;
-    border-radius: 30px; /* Slimmer border-radius for mobile capsule */
+    padding: 0.45rem 1rem;
+    border-radius: 50px;
   }
-  
-  .navbar-wrapper.navbar-scrolled {
-    padding-top: 10px;
+  .logo-main {
+    font-size: 0.85rem;
   }
-  
-  .navbar-wrapper.navbar-scrolled .navbar-inner {
-    padding: 0.55rem 1.2rem;
+  .logo-icon {
+    font-size: 1rem;
+  }
+  .logo-tagline {
+    font-size: 0.32rem;
+  }
+  .mobile-nav-link {
+    font-size: 1.3rem;
   }
 }
 
-/* Mobile Devices */
-@media (max-width: 600px) {
+/* 576px */
+@media (max-width: 576px) {
+  .navbar-wrapper {
+    top: 10px;
+  }
   .navbar-inner {
     width: 95%;
-    padding: 0.6rem 1.2rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 40px;
   }
-  .logo-main { font-size: 0.95rem; }
-  .logo-icon { font-size: 1.25rem; }
-  .logo-tagline { font-size: 0.4rem; }
+  .logo-main {
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
+  }
+  .logo-icon {
+    font-size: 0.9rem;
+  }
+  .logo-tagline {
+    font-size: 0.28rem;
+    letter-spacing: 0.1em;
+  }
+  .mobile-nav-link {
+    font-size: 1.2rem;
+  }
+  .mobile-cta {
+    font-size: 0.6rem;
+    padding: 0.6rem 1.5rem;
+  }
 }
 
-/* Extremely Small Mobile Screens */
+/* 380px */
 @media (max-width: 380px) {
-  .logo-tagline { display: none; }
-  .logo-main { font-size: 0.88rem; }
+  .navbar-wrapper {
+    top: 8px;
+  }
+  .navbar-inner {
+    width: 96%;
+    padding: 0.35rem 0.6rem;
+    border-radius: 35px;
+  }
+  .logo-main {
+    font-size: 0.7rem;
+  }
+  .logo-icon {
+    font-size: 0.8rem;
+  }
+  .logo-tagline {
+    display: none;
+  }
+  .mobile-nav-link {
+    font-size: 1rem;
+  }
 }

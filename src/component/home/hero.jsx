@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Container, Row, Col } from 'react-bootstrap'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useNavigate } from 'react-router-dom'
 import './hero.css'
 
 // ─── OPENING INTRO ──────────────────────────────────────
@@ -104,82 +105,13 @@ const Particles = ({ count = 18 }) => {
   )
 }
 
-// ─── GLASS OVERLAY (small floating badge inside the card) ──
-const GlassTextOverlay = ({ slide, isVisible }) => {
-  const overlayData = [
-    { label: 'Practice Focus', title: 'Corporate & International Law', sub: 'Boardroom disputes to global M&A — handled with precision.' },
-    { label: 'Track Record', title: 'Litigation Excellence', sub: "Over $14B secured. We don't just argue — we win." },
-    { label: 'Estate Advisory', title: 'Generational Wealth Planning', sub: 'Structures built to outlast lifetimes, quietly and absolutely.' },
-  ]
-  const data = overlayData[slide] || overlayData[0]
-
-  return (
-    <AnimatePresence mode="wait">
-      {isVisible && (
-        <motion.div
-          key={slide}
-          className="glass-text-overlay"
-          initial={{ opacity: 0, y: 30, filter: 'blur(8px)' }}
-          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          exit={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
-          transition={{ duration: 0.6, delay: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
-        >
-          <div className="glass-overlay-shine" />
-          <div className="glass-overlay-line" />
-
-          <motion.div
-            className="glass-overlay-label"
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.7 }}
-          >
-            {data.label}
-          </motion.div>
-
-          <motion.div
-            className="glass-overlay-title"
-            initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            transition={{ delay: 0.78, duration: 0.5 }}
-          >
-            {data.title.split(' ').map((word, i) =>
-              i === 0 ? <em key={i}>{word} </em> : word + ' '
-            )}
-          </motion.div>
-
-          <motion.p
-            className="glass-overlay-sub"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.88 }}
-          >
-            {data.sub}
-          </motion.p>
-
-          <motion.button
-            className="glass-overlay-cta"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 1.0, type: 'spring' }}
-          >
-            Learn More
-            <motion.span
-              animate={{ x: [0, 4, 0] }}
-              transition={{ duration: 1.6, repeat: Infinity }}
-            >→</motion.span>
-          </motion.button>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  )
-}
-
 // ─── MAIN HERO ──────────────────────────────────────────
 const Hero = () => {
   const [showIntro, setShowIntro] = useState(true)
   const [heroVisible, setHeroVisible] = useState(false)
   const [currentSlide, setCurrentSlide] = useState(0)
   const cardRef = useRef(null)
+  const navigate = useNavigate()
 
   const slides = [
     {
@@ -267,12 +199,6 @@ const Hero = () => {
     }
   }, [heroVisible])
 
-  const bgVariants = {
-    hidden: { scale: 1.18, filter: 'brightness(0.6) blur(4px)' },
-    visible: { scale: 1.03, filter: 'brightness(1) blur(0px)', transition: { duration: 9, ease: [0.25, 0.46, 0.45, 0.94] } },
-    exit: { scale: 1, filter: 'brightness(0.5) blur(6px)', transition: { duration: 0.7 } },
-  }
-
   const titleLineVariants = {
     hidden: { opacity: 0, y: 60, rotateX: -80, filter: 'blur(12px)' },
     visible: (i) => ({ opacity: 1, y: 0, rotateX: 0, filter: 'blur(0px)', transition: { duration: 0.75, delay: 0.1 + i * 0.12, type: 'spring', stiffness: 90, damping: 14 } }),
@@ -357,6 +283,28 @@ const Hero = () => {
   ]
   const badges = ['ISO Certified', 'ABA Member', 'Top Rated 2024']
 
+  // ─── HANDLE PRIMARY BUTTON CLICK ──────────────
+  const handlePrimaryClick = () => {
+    const primary = slides[currentSlide].ctaPrimary
+    if (primary === 'Schedule Consultation' || primary === 'Private Advisory') {
+      navigate('/contact')
+    } else if (primary === 'View Case Results') {
+      navigate('/case-results')
+    }
+  }
+
+  // ─── HANDLE SECONDARY BUTTON CLICK ──────────────
+  const handleSecondaryClick = () => {
+    const secondary = slides[currentSlide].ctaSecondary
+    if (secondary === 'Our Expertise') {
+      document.getElementById('practice-areas')?.scrollIntoView({ behavior: 'smooth' })
+    } else if (secondary === 'Meet Our Team') {
+      document.getElementById('attorneys')?.scrollIntoView({ behavior: 'smooth' })
+    } else if (secondary === 'Contact Counsel') {
+      navigate('/contact')
+    }
+  }
+
   return (
     <>
       <AnimatePresence>
@@ -374,21 +322,16 @@ const Hero = () => {
             animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
             transition={{ duration: 1.1, ease: [0.25, 0.46, 0.45, 0.94] }}
           >
-            <AnimatePresence mode="wait">
-              {slides.map((s, index) =>
-                currentSlide === index && (
-                  <motion.div
-                    key={s.id}
-                    className="hero-bg-premium"
-                    style={{ backgroundImage: `url(${s.bgImage})` }}
-                    variants={bgVariants}
-                    initial="hidden"
-                    animate="visible"
-                    exit="exit"
-                  />
-                )
-              )}
-            </AnimatePresence>
+            {/* Cinematic cross-fade background slides container */}
+            <div className="hero-bg-slides-container">
+              {slides.map((s, index) => (
+                <div
+                  key={s.id}
+                  className={`hero-bg-slide ${currentSlide === index ? 'active' : ''}`}
+                  style={{ backgroundImage: `url(${s.bgImage})` }}
+                />
+              ))}
+            </div>
 
             <div className="hero-overlay-premium" />
 
@@ -457,11 +400,13 @@ const Hero = () => {
                       </motion.p>
 
                       <div className="hero-buttons-premium">
+                        {/* ─── PRIMARY BUTTON ─── */}
                         <motion.button
                           className="hero-btn-primary-premium"
                           variants={primaryButtonVariants}
                           initial="hidden" animate="visible" exit="exit"
                           whileHover="hover" whileTap="tap"
+                          onClick={handlePrimaryClick}
                         >
                           <span>{slide.ctaPrimary}</span>
                           <motion.span
@@ -471,11 +416,13 @@ const Hero = () => {
                           >→</motion.span>
                         </motion.button>
 
+                        {/* ─── SECONDARY BUTTON ─── */}
                         <motion.button
                           className="hero-btn-secondary-premium"
                           variants={secondaryButtonVariants}
                           initial="hidden" animate="visible" exit="exit"
                           whileHover="hover" whileTap="tap"
+                          onClick={handleSecondaryClick}
                         >
                           <span>{slide.ctaSecondary}</span>
                           <span className="btn-arrow-premium">→</span>
@@ -632,8 +579,6 @@ const Hero = () => {
                         </div>
 
                         <div className="card-shine-premium" />
-
-                        <GlassTextOverlay slide={currentSlide} isVisible={heroVisible} />
                       </motion.div>
                     </Col>
                   </Row>
