@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Container, Row, Col } from 'react-bootstrap';
+import { Container } from 'react-bootstrap';
 import { motion, useInView, useAnimation } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { 
@@ -11,7 +11,7 @@ import {
   FaArrowRight,
   FaCheckCircle
 } from 'react-icons/fa';
-import './PracticeAreas.css';
+import '../expertise/expertise.css';
 
 const PracticeAreas = () => {
   const navigate = useNavigate();
@@ -62,24 +62,6 @@ const PracticeAreas = () => {
       image: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800&q=80',
       size: 'large',
     },
-    {
-      id: 5,
-      icon: FaBriefcase,
-      title: 'Real Estate & Infrastructure',
-      description: 'Structuring landmark developments and institutional investment portfolios across global markets.',
-      features: ['Development Projects', 'Real Estate Finance', 'Zoning & Permits'],
-      image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80',
-      size: 'medium',
-    },
-    {
-      id: 6,
-      icon: FaShieldAlt,
-      title: 'Tax & Regulatory',
-      description: 'Ensuring seamless compliance within evolving global tax frameworks.',
-      features: ['Tax Compliance', 'Regulatory Strategy', 'Cross-border Advisory'],
-      image: 'https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?w=800&q=80',
-      size: 'small',
-    },
   ];
 
   const handleConsultation = () => {
@@ -97,23 +79,12 @@ const PracticeAreas = () => {
     },
   };
 
-  const fadeLeft = {
-    hidden: { opacity: 0, x: -50, filter: 'blur(8px)' },
+  const fadeIn = {
+    hidden: { opacity: 0, scale: 1.05 },
     visible: { 
       opacity: 1, 
-      x: 0, 
-      filter: 'blur(0px)',
-      transition: { duration: 0.7, ease: [0.23, 1, 0.32, 1] },
-    },
-  };
-
-  const fadeRight = {
-    hidden: { opacity: 0, x: 50, filter: 'blur(8px)' },
-    visible: { 
-      opacity: 1, 
-      x: 0, 
-      filter: 'blur(0px)',
-      transition: { duration: 0.7, ease: [0.23, 1, 0.32, 1] },
+      scale: 1,
+      transition: { duration: 1.2, ease: [0.23, 1, 0.32, 1] },
     },
   };
 
@@ -153,18 +124,9 @@ const PracticeAreas = () => {
   const goldLineVariants = {
     hidden: { width: 0, opacity: 0 },
     visible: { 
-      width: 100, 
+      width: 80, 
       opacity: 1,
       transition: { duration: 0.8, delay: 0.25, ease: [0.23, 1, 0.32, 1] },
-    },
-  };
-
-  const imageVariants = {
-    hidden: { scale: 1.1, opacity: 0 },
-    visible: { 
-      scale: 1, 
-      opacity: 1,
-      transition: { duration: 0.8, ease: [0.23, 1, 0.32, 1] },
     },
   };
 
@@ -194,93 +156,205 @@ const PracticeAreas = () => {
         ))}
       </div>
 
-      <Container>
-        {/* ─── HEADER ─── */}
-        <motion.div
-          className="pa-header"
+      {/* ─── HERO SECTION ─── */}
+      <div className="pa-hero-container">
+        <motion.div 
+          className="pa-hero-image"
+          variants={fadeIn}
           initial="hidden"
           animate={controls}
-          variants={staggerContainer}
         >
-          <motion.div variants={fadeUp} className="pa-badge">
-            <span className="badge-dot"></span>
-            Global Practice Areas
-          </motion.div>
-          
-          <motion.h1 variants={fadeUp} className="pa-title">
-            Our <span className="pa-title-gold">Expertise</span>
-          </motion.h1>
-          
-          <motion.div variants={goldLineVariants} className="pa-gold-line" />
-          
-          <motion.p variants={fadeUp} className="pa-subtitle">
-            A multidisciplinary approach to legal excellence, combining deep industry knowledge with innovative strategy to solve the world's most complex challenges.
-          </motion.p>
+          <img 
+            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&q=80" 
+            alt="Corporate Architecture"
+            className="pa-hero-img"
+          />
+          <div className="pa-hero-overlay"></div>
         </motion.div>
 
-        {/* ─── PRACTICE AREAS GRID ─── */}
+        <Container className="pa-hero-content">
+          <motion.div
+            className="pa-hero-text"
+            initial="hidden"
+            animate={controls}
+            variants={staggerContainer}
+          >
+            <motion.h1 variants={fadeUp} className="pa-hero-title">
+              Our <span className="pa-hero-gold">Expertise</span>
+            </motion.h1>
+            
+            <motion.div variants={goldLineVariants} className="pa-gold-line" />
+            
+            <motion.p variants={fadeUp} className="pa-hero-subtitle">
+              A multidisciplinary approach to legal excellence, combining deep industry knowledge with innovative strategy to solve the world's most complex challenges.
+            </motion.p>
+          </motion.div>
+        </Container>
+      </div>
+
+      {/* ─── PRACTICE AREAS GRID ─── */}
+      <Container className="pa-container">
         <motion.div
           className="pa-grid"
           initial="hidden"
           animate={controls}
           variants={staggerContainer}
         >
-          {practiceAreas.map((area, index) => {
-            const IconComponent = area.icon;
-            const isLarge = area.size === 'large';
-            const isMedium = area.size === 'medium';
-            const colSpan = isLarge ? 'lg:col-span-8' : (isMedium ? 'lg:col-span-6' : 'lg:col-span-4');
-
-            return (
-              <motion.div
-                key={area.id}
-                custom={index}
-                variants={cardVariants}
-                className={`pa-card-wrapper ${colSpan}`}
-              >
-                <div className={`pa-card ${isLarge ? 'pa-card-large' : ''}`}>
-                  {/* Image */}
-                  <div className="pa-card-image">
-                    <motion.img 
-                      src={area.image} 
-                      alt={area.title}
-                      variants={imageVariants}
-                      initial="hidden"
-                      animate="visible"
-                    />
-                    <div className="pa-card-image-overlay"></div>
+          {/* Corporate Litigation - Large */}
+          <motion.div
+            custom={0}
+            variants={cardVariants}
+            className="pa-card-wrapper pa-card-large"
+          >
+            <div className="pa-card">
+              <div className="pa-card-image">
+                <img 
+                  src={practiceAreas[0].image} 
+                  alt={practiceAreas[0].title}
+                />
+                <div className="pa-card-image-overlay"></div>
+              </div>
+              <div className="pa-card-content">
+                <div className="pa-card-header">
+                  <div className="pa-card-icon">
+                    <FaGavel />
                   </div>
-
-                  {/* Content */}
-                  <div className="pa-card-content">
-                    <div className="pa-card-header">
-                      <div className="pa-card-icon">
-                        <IconComponent />
-                      </div>
-                      <h3 className="pa-card-title">{area.title}</h3>
-                    </div>
-
-                    <p className="pa-card-description">{area.description}</p>
-
-                    {/* Features */}
-                    <div className="pa-card-features">
-                      {area.features.map((feature, i) => (
-                        <motion.div
-                          key={i}
-                          custom={i}
-                          variants={featureVariants}
-                          className="pa-card-feature"
-                        >
-                          <FaCheckCircle className="pa-feature-icon" />
-                          <span>{feature}</span>
-                        </motion.div>
-                      ))}
-                    </div>
-                  </div>
+                  <h3 className="pa-card-title">{practiceAreas[0].title}</h3>
                 </div>
-              </motion.div>
-            );
-          })}
+                <p className="pa-card-description">{practiceAreas[0].description}</p>
+                <div className="pa-card-features">
+                  {practiceAreas[0].features.map((feature, i) => (
+                    <motion.div
+                      key={i}
+                      custom={i}
+                      variants={featureVariants}
+                      className="pa-card-feature"
+                    >
+                      <FaCheckCircle className="pa-feature-icon" />
+                      <span>{feature}</span>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Intellectual Property - Small */}
+          <motion.div
+            custom={1}
+            variants={cardVariants}
+            className="pa-card-wrapper pa-card-small"
+          >
+            <div className="pa-card">
+              <div className="pa-card-image">
+                <img 
+                  src={practiceAreas[1].image} 
+                  alt={practiceAreas[1].title}
+                />
+                <div className="pa-card-image-overlay"></div>
+              </div>
+              <div className="pa-card-content">
+                <div className="pa-card-header">
+                  <div className="pa-card-icon">
+                    <FaShieldAlt />
+                  </div>
+                  <h3 className="pa-card-title">{practiceAreas[1].title}</h3>
+                </div>
+                <p className="pa-card-description">{practiceAreas[1].description}</p>
+                <div className="pa-card-features">
+                  {practiceAreas[1].features.map((feature, i) => (
+                    <motion.div
+                      key={i}
+                      custom={i}
+                      variants={featureVariants}
+                      className="pa-card-feature"
+                    >
+                      <FaCheckCircle className="pa-feature-icon" />
+                      <span>{feature}</span>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Private Equity & M&A - Medium */}
+          <motion.div
+            custom={2}
+            variants={cardVariants}
+            className="pa-card-wrapper pa-card-medium"
+          >
+            <div className="pa-card">
+              <div className="pa-card-image">
+                <img 
+                  src={practiceAreas[2].image} 
+                  alt={practiceAreas[2].title}
+                />
+                <div className="pa-card-image-overlay"></div>
+              </div>
+              <div className="pa-card-content">
+                <div className="pa-card-header">
+                  <div className="pa-card-icon">
+                    <FaChartLine />
+                  </div>
+                  <h3 className="pa-card-title">{practiceAreas[2].title}</h3>
+                </div>
+                <p className="pa-card-description">{practiceAreas[2].description}</p>
+                <div className="pa-card-features">
+                  {practiceAreas[2].features.map((feature, i) => (
+                    <motion.div
+                      key={i}
+                      custom={i}
+                      variants={featureVariants}
+                      className="pa-card-feature"
+                    >
+                      <FaCheckCircle className="pa-feature-icon" />
+                      <span>{feature}</span>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* White Collar Defense - Large */}
+          <motion.div
+            custom={3}
+            variants={cardVariants}
+            className="pa-card-wrapper pa-card-large"
+          >
+            <div className="pa-card">
+              <div className="pa-card-image">
+                <img 
+                  src={practiceAreas[3].image} 
+                  alt={practiceAreas[3].title}
+                />
+                <div className="pa-card-image-overlay"></div>
+              </div>
+              <div className="pa-card-content">
+                <div className="pa-card-header">
+                  <div className="pa-card-icon">
+                    <FaBuilding />
+                  </div>
+                  <h3 className="pa-card-title">{practiceAreas[3].title}</h3>
+                </div>
+                <p className="pa-card-description">{practiceAreas[3].description}</p>
+                <div className="pa-card-features">
+                  {practiceAreas[3].features.map((feature, i) => (
+                    <motion.div
+                      key={i}
+                      custom={i}
+                      variants={featureVariants}
+                      className="pa-card-feature"
+                    >
+                      <FaCheckCircle className="pa-feature-icon" />
+                      <span>{feature}</span>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </motion.div>
         </motion.div>
 
         {/* ─── CTA SECTION ─── */}

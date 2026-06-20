@@ -293,17 +293,17 @@ const Hero = () => {
     }
   }
 
-  // ─── HANDLE SECONDARY BUTTON CLICK ──────────────
-  const handleSecondaryClick = () => {
-    const secondary = slides[currentSlide].ctaSecondary
-    if (secondary === 'Our Expertise') {
-      document.getElementById('practice-areas')?.scrollIntoView({ behavior: 'smooth' })
-    } else if (secondary === 'Meet Our Team') {
-      document.getElementById('attorneys')?.scrollIntoView({ behavior: 'smooth' })
-    } else if (secondary === 'Contact Counsel') {
-      navigate('/contact')
-    }
+// ─── HANDLE SECONDARY BUTTON CLICK ──────────────
+const handleSecondaryClick = () => {
+  const secondary = slides[currentSlide].ctaSecondary
+  if (secondary === 'Our Expertise') {
+    navigate('/practice-areas')  // ← Navigate to the page
+  } else if (secondary === 'Meet Our Team') {
+    navigate('/attorneys')       // ← Will work when page exists
+  } else if (secondary === 'Contact Counsel') {
+    navigate('/contact')
   }
+}
 
   return (
     <>

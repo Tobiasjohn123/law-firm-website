@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
 import { motion, useInView, useAnimation, AnimatePresence } from 'framer-motion';
+import { useLocation } from 'react-router-dom';
 import { 
   FaPhoneAlt, 
   FaEnvelope, 
@@ -14,8 +15,9 @@ import {
 import { supabase } from '../../lib/supabase';
 import '../contact/contact.css';
 
-
 const Contact = () => {
+  const location = useLocation();
+  
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -43,6 +45,18 @@ const Contact = () => {
       controls.start('visible');
     }
   }, [isInView, controls]);
+
+  // ─── READ ATTORNEY FROM URL ───
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const attorney = params.get('attorney');
+    if (attorney) {
+      setFormData(prev => ({
+        ...prev,
+        message: `I would like to schedule a consultation with ${attorney}.`,
+      }));
+    }
+  }, [location.search]);
 
   const caseTypes = [
     { value: 'corporate-securities', label: 'Corporate & Securities' },
@@ -454,15 +468,14 @@ const Contact = () => {
                       Thank you for reaching out. A partner will review your case and respond shortly.
                     </p>
                     <div className="success-btn">
-                         <div className="success-phone">
-                      <FaPhoneAlt />
-                      <span>Urgent? Call <strong>+1 (212) 555-0199</strong></span>
+                      <div className="success-phone">
+                        <FaPhoneAlt />
+                        <span>Urgent? Call <strong>+1 (212) 555-0199</strong></span>
+                      </div>
+                      <button onClick={handleReset} className="reset-btn">
+                        New Inquiry
+                      </button>
                     </div>
-                    <button onClick={handleReset} className="reset-btn">
-                      New Inquiry
-                    </button>
-                    </div>
-                 
                   </motion.div>
                 )}
               </AnimatePresence>
