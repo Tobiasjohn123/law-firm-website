@@ -543,7 +543,7 @@
       /* --- Controls & Indicators --- */
       .carousel-dots-premium {
         position: absolute;
-        bottom: 35px;
+        bottom: 100px;
         left: 0; right: 0;
         display: flex;
         justify-content: center;
@@ -819,5 +819,42 @@
             }
       }
 
+
+ 
+      /* ─── CAROUSEL DOTS BOTTOM BREAKPOINTS ──────────── */
+ 
+
+/* Tablet (575px and up) */
+@media (min-width: 375px) {
+  .carousel-dots-premium {
+    bottom: 495px;
+  }
+}
+@media (min-width: 360px) {
+  .carousel-dots-premium {
+    bottom: 495px;
+  }
+}
+
+@media (min-width: 575px) {
+  .carousel-dots-premium {
+    bottom: 100px;
+  }
+}
+
+
+/* Small Desktop (768px and up) */
+@media (min-width: 768px) {
+  .carousel-dots-premium {
+    bottom: 597px;
+  }
+}
+
+
+@media (min-width: 1024px) {
+  .carousel-dots-premium {
+    bottom: 100px;
+  }
+}
 
  

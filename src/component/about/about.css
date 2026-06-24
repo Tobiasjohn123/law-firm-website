@@ -1,0 +1,1701 @@
+/* ============================================
+   ABOUT SECTION - COMPLETE FULL CSS
+   ============================================ */
+
+/* ============================================
+   1. BASE SECTION STYLES
+   ============================================ */
+.about-section {
+  position: relative;
+  background: #0A0F1A;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+.about-content-wrapper {
+  padding: 80px 5% 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================================
+   2. HERO WRAPPER WITH BACKGROUND
+   ============================================ */
+.about-hero-wrapper {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #0A0F1A;
+}
+
+/* Hero Background */
+.hero-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-background-image {
+  width: 100%;
+  height: 100%;
+  background-image: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.hero-overlay-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(10, 15, 26, 0.95) 0%,
+    rgba(10, 15, 26, 0.7) 40%,
+    rgba(212, 175, 55, 0.15) 70%,
+    rgba(10, 15, 26, 0.9) 100%
+  );
+}
+
+.hero-overlay-dark {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 30%,
+    rgba(10, 15, 26, 0.6) 100%
+  );
+}
+
+.hero-ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(
+    circle,
+    rgba(212, 175, 55, 0.08) 0%,
+    rgba(212, 175, 55, 0.04) 30%,
+    transparent 70%
+  );
+  pointer-events: none;
+  animation: ambientPulse 4s ease-in-out infinite;
+}
+
+@keyframes ambientPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+  50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+}
+
+/* Particles */
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(212, 175, 55, 0.3);
+  border-radius: 50%;
+  animation: particleFloat 20s ease-in-out infinite;
+}
+
+.particle-1 { top: 10%; left: 5%; animation-delay: 0s; }
+.particle-2 { top: 20%; right: 15%; animation-delay: 3s; width: 6px; height: 6px; }
+.particle-3 { bottom: 30%; left: 10%; animation-delay: 6s; width: 3px; height: 3px; }
+.particle-4 { top: 60%; right: 5%; animation-delay: 9s; width: 5px; height: 5px; }
+.particle-5 { bottom: 10%; left: 30%; animation-delay: 12s; width: 4px; height: 4px; }
+
+@keyframes particleFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+  25% { transform: translate(50px, -30px) scale(1.5); opacity: 0.6; }
+  50% { transform: translate(-20px, -60px) scale(1); opacity: 0.3; }
+  75% { transform: translate(30px, -20px) scale(1.3); opacity: 0.5; }
+}
+
+/* ============================================
+   3. HERO CONTENT
+   ============================================ */
+.about-hero {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 4rem 5%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.about-eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: #D4AF37;
+  background: rgba(212, 175, 55, 0.1);
+  padding: 0.5rem 1.5rem;
+  border-radius: 30px;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.about-hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #FFFFFF;
+  margin-bottom: 1.5rem;
+}
+
+.about-hero-title span {
+  display: inline-block;
+}
+
+.about-hero-title em {
+  background: linear-gradient(135deg, #D4AF37, #F0D78C, #D4AF37);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-style: normal;
+  animation: goldShimmer 4s ease-in-out infinite;
+}
+
+@keyframes goldShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.hero-divider {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+  margin: 0 auto 1.5rem;
+}
+
+.about-hero-subtitle {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 600px;
+  line-height: 1.8;
+  font-weight: 300;
+  margin: 0 auto 2rem;
+}
+
+/* Hero Mini Stats */
+.hero-stats-mini {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+  padding: 1rem 2rem;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+  border-radius: 60px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-stat-mini {
+  text-align: center;
+}
+
+.hero-stat-mini span {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #D4AF37;
+  display: block;
+  line-height: 1.2;
+}
+
+.hero-stat-mini label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.hero-stat-mini-divider {
+  width: 1px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.about-scroll-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+}
+
+.about-scroll-indicator svg {
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+/* ============================================
+   4. BACKGROUND ORBS
+   ============================================ */
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-orb--1 {
+  top: -10%;
+  left: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.12), transparent 70%);
+  animation: orbFloat 20s ease-in-out infinite;
+}
+
+.bg-orb--2 {
+  bottom: -20%;
+  right: -10%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.06), transparent 70%);
+  animation: orbFloat 25s ease-in-out infinite reverse;
+}
+
+.bg-orb--3 {
+  top: 50%;
+  left: 50%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.04), transparent 70%);
+  animation: orbFloat 30s ease-in-out infinite;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -20px) scale(1.05); }
+}
+
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.02'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* ============================================
+   5. GLASS PANELS
+   ============================================ */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(212, 175, 55, 0.2);
+}
+
+.glass-panel-elevated {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.glass-panel-elevated:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 175, 55, 0.3);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================
+   6. ACT SECTIONS
+   ============================================ */
+.act-section {
+  padding: 5rem 0;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.act-section--two {
+  padding-top: 0;
+}
+
+.act-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #D4AF37;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 0.3rem 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  background: rgba(212, 175, 55, 0.05);
+}
+
+.act-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 1rem;
+}
+
+.act-quote {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.8);
+  font-style: italic;
+  margin-bottom: 2rem;
+  padding-left: 1.2rem;
+  border-left: 3px solid #D4AF37;
+}
+
+.act-text {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 2rem;
+}
+
+/* ============================================
+   7. HERITAGE CARD
+   ============================================ */
+.heritage-card {
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.heritage-card:hover {
+  transform: translateY(-5px);
+}
+
+.heritage-image {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.heritage-image-bg {
+  transition: transform 0.5s ease;
+  width: 100%;
+  height: 100%;
+}
+
+.heritage-card:hover .heritage-image-bg {
+  transform: scale(1.05);
+}
+
+.heritage-content {
+  padding: 0.5rem 0;
+}
+
+.heritage-text {
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.8;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.heritage-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.heritage-tags span {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ============================================
+   8. WHY SECTION
+   ============================================ */
+.why-section {
+  padding: 4rem 0;
+}
+
+.why-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.why-eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #D4AF37;
+  margin-bottom: 0.5rem;
+}
+
+.why-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.why-card {
+  text-align: center;
+  padding: 2rem;
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.why-card:hover {
+  transform: translateY(-8px);
+}
+
+.why-icon {
+  font-size: 2.5rem;
+  color: #D4AF37;
+  margin-bottom: 1rem;
+}
+
+.why-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: #FFFFFF;
+  margin-bottom: 0.5rem;
+}
+
+.why-card p {
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* ============================================
+   9. ARCHITECTURE SECTION
+   ============================================ */
+.architecture-section {
+  padding: 4rem 0;
+}
+
+.architecture-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.architecture-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.architecture-card {
+  border-left: 3px solid #D4AF37;
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.architecture-card:hover {
+  transform: translateY(-8px);
+}
+
+.architecture-card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.architecture-icon {
+  color: #D4AF37;
+  font-size: 1.5rem;
+}
+
+.architecture-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: #FFFFFF;
+}
+
+.architecture-card p {
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* ============================================
+   10. GLOBAL SECTION
+   ============================================ */
+.global-section {
+  padding: 4rem 0;
+  text-align: center;
+  background: rgba(10, 17, 40, 0.4);
+  border-radius: 24px;
+  margin: 2rem 0;
+}
+
+.global-eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #D4AF37;
+  margin-bottom: 0.5rem;
+}
+
+.global-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.5rem;
+  font-weight: 700;
+  color: #D4AF37;
+  margin-bottom: 0.3rem;
+}
+
+.global-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 2rem;
+}
+
+.global-map {
+  max-width: 550px;
+  margin: 0 auto 2rem;
+  overflow: hidden;
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+
+.global-map:hover {
+  transform: scale(1.02);
+}
+
+.global-map-image {
+  height: 220px;
+  opacity: 0.6;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.global-map:hover .global-map-image {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+.global-list {
+  list-style: none;
+  text-align: left;
+  max-width: 450px;
+  margin: 0 auto;
+}
+
+.global-list li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.global-list li:last-child {
+  border-bottom: none;
+}
+
+.global-dot {
+  width: 8px;
+  height: 8px;
+  background: #D4AF37;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ============================================
+   11. EVOLUTION STATS
+   ============================================ */
+.evolution-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 1.5rem;
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-card-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #D4AF37;
+  display: block;
+}
+
+.stat-card-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 0.3rem;
+}
+
+/* ============================================
+   12. PHILOSOPHY SECTION
+   ============================================ */
+.philosophy-section {
+  padding: 4rem 0;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 24px;
+  margin: 2rem 0;
+}
+
+.philosophy-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.philosophy-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.philosophy-tab {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.6rem 2rem;
+  border-radius: 30px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.philosophy-tab:hover {
+  border-color: #D4AF37;
+  color: #D4AF37;
+  transform: scale(1.05);
+}
+
+.philosophy-tab.active {
+  background: rgba(212, 175, 55, 0.15);
+  border-color: #D4AF37;
+  color: #D4AF37;
+}
+
+.philosophy-content {
+  max-width: 650px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.4s ease;
+}
+
+.philosophy-icon {
+  font-size: 3rem;
+  color: #D4AF37;
+}
+
+.philosophy-content p {
+  color: rgba(255, 255, 255, 0.85);
+  font-style: italic;
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
+
+/* ============================================
+   13. LEADERSHIP SECTION
+   ============================================ */
+.leadership-section {
+  padding: 4rem 0;
+}
+
+.leadership-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.leadership-eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #D4AF37;
+  margin-bottom: 0.3rem;
+}
+
+.leadership-title-main {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.leadership-subtitle {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1rem;
+  margin-top: 0.3rem;
+}
+
+.leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.leadership-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  cursor: pointer;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.leadership-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.leadership-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(212, 175, 55, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.leadership-card-glow {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.06), transparent);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.leadership-card:hover .leadership-card-glow {
+  left: 100%;
+}
+
+.leadership-avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 1rem;
+  border: 2px solid rgba(212, 175, 55, 0.3);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.leadership-card:hover .leadership-avatar {
+  border-color: #D4AF37;
+  transform: scale(1.05);
+}
+
+.leadership-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.leadership-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: #FFFFFF;
+  margin-bottom: 0.2rem;
+}
+
+.leadership-title-role {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.3rem;
+}
+
+.leadership-specialty {
+  display: inline-block;
+  font-size: 0.7rem;
+  color: #D4AF37;
+  background: rgba(212, 175, 55, 0.1);
+  padding: 0.2rem 1rem;
+  border-radius: 20px;
+  margin-bottom: 0.3rem;
+}
+
+.leadership-experience {
+  display: block;
+  font-size: 0.6rem;
+  color: rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+.self-drawing-line {
+  width: 40px;
+  height: 1px;
+  background: #D4AF37;
+  margin: 0 auto 1rem;
+}
+
+.leadership-quote {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.leadership-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba(212, 175, 55, 0.2);
+  border-style: solid;
+  border-width: 0;
+  transition: border-color 0.3s ease;
+}
+
+.leadership-card:hover .leadership-corner {
+  border-color: rgba(212, 175, 55, 0.5);
+}
+
+.leadership-corner--tl {
+  top: 12px;
+  left: 12px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.leadership-corner--br {
+  bottom: 12px;
+  right: 12px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+/* ============================================
+   14. IMPACT SECTION
+   ============================================ */
+.impact-section {
+  padding: 4rem 0;
+}
+
+.impact-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.impact-card {
+  text-align: center;
+  padding: 2rem;
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.impact-card:hover {
+  transform: translateY(-5px);
+}
+
+.impact-card-icon {
+  font-size: 2.5rem;
+  color: #D4AF37;
+  margin-bottom: 1rem;
+}
+
+.impact-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: #FFFFFF;
+  margin-bottom: 0.5rem;
+}
+
+.impact-card p {
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.6;
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   15. CTA SECTION
+   ============================================ */
+.about-cta {
+  text-align: center;
+  padding: 4rem 0 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  margin-top: 2rem;
+}
+
+.cta-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 0.5rem;
+}
+
+.cta-subtitle {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 2rem;
+}
+
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.05));
+  color: #D4AF37;
+  padding: 1rem 2.8rem;
+  border-radius: 50px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.cta-button:hover {
+  background: rgba(212, 175, 55, 0.25);
+  border-color: #D4AF37;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+}
+
+.cta-button svg {
+  transition: transform 0.3s ease;
+}
+
+.cta-button:hover svg {
+  transform: translateX(4px);
+}
+
+.cta-note {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.3);
+  margin-top: 1.5rem;
+}
+
+/* ============================================
+   16. RESPONSIVE BREAKPOINTS
+   ============================================ */
+
+/* BREAKPOINT 1: 1400px+ */
+@media (min-width: 1400px) {
+  .about-hero-title {
+    font-size: 5.5rem;
+  }
+  
+  .act-title {
+    font-size: 3.2rem;
+  }
+  
+  .global-title {
+    font-size: 5rem;
+  }
+  
+  .about-content-wrapper {
+    padding: 100px 8% 80px;
+  }
+}
+
+/* BREAKPOINT 2: 1200px */
+@media (max-width: 1200px) {
+  .about-hero-title {
+    font-size: 4rem;
+  }
+  
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .impact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .global-title {
+    font-size: 3.8rem;
+  }
+  
+  .about-hero {
+    padding: 3rem 5%;
+  }
+}
+
+/* BREAKPOINT 3: 992px */
+@media (max-width: 992px) {
+  .about-hero-title {
+    font-size: 3.2rem;
+  }
+  
+  .act-title {
+    font-size: 2.2rem;
+  }
+  
+  .leadership-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .evolution-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .why-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .hero-ambient-glow {
+    width: 500px;
+    height: 500px;
+  }
+  
+  .about-hero-wrapper {
+    min-height: 80vh;
+  }
+}
+
+/* BREAKPOINT 4: 768px */
+@media (max-width: 768px) {
+  .about-hero-title {
+    font-size: 2.8rem;
+  }
+  
+  .about-hero-subtitle {
+    font-size: 1rem;
+  }
+  
+  .hero-stats-mini {
+    padding: 0.8rem 1.5rem;
+    gap: 1rem;
+  }
+  
+  .hero-stat-mini span {
+    font-size: 1.2rem;
+  }
+  
+  .act-title {
+    font-size: 2rem;
+  }
+  
+  .act-quote {
+    font-size: 1rem;
+  }
+  
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .architecture-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .leadership-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  
+  .impact-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .evolution-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .global-title {
+    font-size: 3rem;
+  }
+  
+  .global-map-image {
+    height: 160px;
+  }
+  
+  .cta-title {
+    font-size: 2.2rem;
+  }
+  
+  .philosophy-tabs {
+    gap: 0.5rem;
+  }
+  
+  .philosophy-tab {
+    padding: 0.4rem 1.2rem;
+    font-size: 0.65rem;
+  }
+  
+  .about-content-wrapper {
+    padding: 60px 5% 40px;
+  }
+  
+  .act-section {
+    padding: 3rem 0;
+  }
+  
+  .hero-background-image {
+    background-position: 60% center;
+  }
+  
+  .about-hero-wrapper {
+    min-height: 70vh;
+  }
+  
+  .leadership-avatar {
+    width: 90px;
+    height: 90px;
+  }
+}
+
+/* BREAKPOINT 5: 576px */
+@media (max-width: 576px) {
+  .about-hero-title {
+    font-size: 2.2rem;
+  }
+  
+  .about-eyebrow {
+    font-size: 0.6rem;
+    padding: 0.3rem 1rem;
+  }
+  
+  .about-hero-subtitle {
+    font-size: 0.9rem;
+  }
+  
+  .hero-stats-mini {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+  }
+  
+  .hero-stat-mini span {
+    font-size: 1rem;
+  }
+  
+  .hero-stat-mini label {
+    font-size: 0.5rem;
+  }
+  
+  .hero-stat-mini-divider {
+    display: none;
+  }
+  
+  .act-title {
+    font-size: 1.6rem;
+  }
+  
+  .act-quote {
+    font-size: 0.9rem;
+    padding-left: 0.8rem;
+  }
+  
+  .act-text {
+    font-size: 0.9rem;
+  }
+  
+  .global-title {
+    font-size: 2.5rem;
+  }
+  
+  .evolution-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+  }
+  
+  .stat-card-number {
+    font-size: 1.5rem;
+  }
+  
+  .cta-title {
+    font-size: 1.8rem;
+  }
+  
+  .cta-button {
+    padding: 0.8rem 1.8rem;
+    font-size: 0.75rem;
+  }
+  
+  .heritage-image {
+    height: 160px;
+  }
+  
+  .global-map-image {
+    height: 140px;
+  }
+  
+  .philosophy-content {
+    padding: 1.5rem;
+  }
+  
+  .philosophy-content p {
+    font-size: 0.95rem;
+  }
+  
+  .leadership-card {
+    padding: 1.5rem;
+  }
+  
+  .impact-card {
+    padding: 1.5rem;
+  }
+  
+  .hero-ambient-glow {
+    width: 300px;
+    height: 300px;
+  }
+  
+  .about-scroll-indicator {
+    display: none;
+  }
+  
+  .about-hero-wrapper {
+    min-height: 60vh;
+  }
+  
+  .glass-panel,
+  .glass-panel-elevated {
+    padding: 1rem;
+  }
+}
+
+/* BREAKPOINT 6: 350px */
+@media (max-width: 350px) {
+  .about-hero-title {
+    font-size: 1.6rem;
+  }
+  
+  .about-hero-title span {
+    display: inline;
+  }
+  
+  .about-eyebrow {
+    font-size: 0.5rem;
+    padding: 0.2rem 0.6rem;
+    letter-spacing: 0.15em;
+  }
+  
+  .about-hero-subtitle {
+    font-size: 0.75rem;
+  }
+  
+  .hero-stats-mini {
+    padding: 0.4rem 0.8rem;
+    gap: 0.3rem;
+  }
+  
+  .hero-stat-mini span {
+    font-size: 0.8rem;
+  }
+  
+  .hero-stat-mini label {
+    font-size: 0.4rem;
+  }
+  
+  .act-title {
+    font-size: 1.3rem;
+  }
+  
+  .act-quote {
+    font-size: 0.8rem;
+  }
+  
+  .act-text {
+    font-size: 0.8rem;
+  }
+  
+  .act-badge {
+    font-size: 0.55rem;
+    padding: 0.2rem 0.6rem;
+  }
+  
+  .global-title {
+    font-size: 2rem;
+  }
+  
+  .global-label {
+    font-size: 0.6rem;
+  }
+  
+  .global-list li {
+    font-size: 0.75rem;
+  }
+  
+  .global-dot {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .global-map-image {
+    height: 100px;
+  }
+  
+  .evolution-stats {
+    grid-template-columns: 1fr;
+    max-width: 200px;
+  }
+  
+  .stat-card-number {
+    font-size: 1.2rem;
+  }
+  
+  .stat-card-label {
+    font-size: 0.5rem;
+  }
+  
+  .why-title {
+    font-size: 1.5rem;
+  }
+  
+  .why-card h3 {
+    font-size: 1rem;
+  }
+  
+  .why-card p {
+    font-size: 0.8rem;
+  }
+  
+  .why-card {
+    padding: 1.2rem;
+  }
+  
+  .architecture-title {
+    font-size: 1.5rem;
+  }
+  
+  .architecture-card h3 {
+    font-size: 1rem;
+  }
+  
+  .architecture-card p {
+    font-size: 0.8rem;
+  }
+  
+  .architecture-card {
+    padding: 1rem;
+  }
+  
+  .philosophy-title {
+    font-size: 1.5rem;
+  }
+  
+  .philosophy-tab {
+    padding: 0.3rem 0.8rem;
+    font-size: 0.5rem;
+  }
+  
+  .philosophy-tabs {
+    gap: 0.3rem;
+  }
+  
+  .philosophy-content {
+    padding: 1rem;
+  }
+  
+  .philosophy-content p {
+    font-size: 0.8rem;
+  }
+  
+  .philosophy-icon {
+    font-size: 2rem;
+  }
+  
+  .leadership-title-main {
+    font-size: 1.5rem;
+  }
+  
+  .leadership-avatar {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .leadership-name {
+    font-size: 1rem;
+  }
+  
+  .leadership-title-role {
+    font-size: 0.6rem;
+  }
+  
+  .leadership-specialty {
+    font-size: 0.55rem;
+  }
+  
+  .leadership-quote {
+    font-size: 0.7rem;
+  }
+  
+  .leadership-card {
+    padding: 1rem;
+  }
+  
+  .impact-title {
+    font-size: 1.5rem;
+  }
+  
+  .impact-card h4 {
+    font-size: 0.95rem;
+  }
+  
+  .impact-card p {
+    font-size: 0.8rem;
+  }
+  
+  .impact-card {
+    padding: 1.2rem;
+  }
+  
+  .cta-title {
+    font-size: 1.4rem;
+  }
+  
+  .cta-subtitle {
+    font-size: 0.8rem;
+  }
+  
+  .cta-button {
+    padding: 0.5rem 1.2rem;
+    font-size: 0.6rem;
+    gap: 0.5rem;
+  }
+  
+  .cta-note {
+    font-size: 0.5rem;
+  }
+  
+  .heritage-image {
+    height: 120px;
+  }
+  
+  .heritage-text {
+    font-size: 0.8rem;
+  }
+  
+  .heritage-tags span {
+    font-size: 0.6rem;
+  }
+  
+  .glass-panel,
+  .glass-panel-elevated {
+    padding: 0.8rem;
+    border-radius: 12px;
+  }
+  
+  .about-content-wrapper {
+    padding: 40px 4% 30px;
+  }
+  
+  .act-section {
+    padding: 2rem 0;
+  }
+  
+  .architecture-section {
+    padding: 2rem 0;
+  }
+  
+  .why-section {
+    padding: 2rem 0;
+  }
+  
+  .global-section {
+    padding: 2rem 0;
+    margin: 1rem 0;
+  }
+  
+  .philosophy-section {
+    padding: 2rem 0;
+    margin: 1rem 0;
+  }
+  
+  .leadership-section {
+    padding: 2rem 0;
+  }
+  
+  .impact-section {
+    padding: 2rem 0;
+  }
+  
+  .about-cta {
+    padding: 2rem 0 1rem;
+  }
+  
+  .about-scroll-indicator {
+    display: none;
+  }
+  
+  .self-drawing-line {
+    width: 30px;
+  }
+}
+
+/* ============================================
+   17. REDUCED MOTION
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  .about-hero-title span {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  
+  .hero-ambient-glow {
+    animation: none;
+  }
+  
+  .particle {
+    animation: none;
+  }
+  
+  .bg-orb {
+    animation: none;
+  }
+  
+  .about-hero-title em {
+    animation: none;
+  }
+  
+  .about-scroll-indicator {
+    animation: none;
+  }
+  
+  .leadership-card {
+    opacity: 1;
+    transform: none;
+  }
+  
+  .glass-panel-elevated:hover {
+    transform: none;
+  }
+  
+  .heritage-card:hover {
+    transform: none;
+  }
+  
+  .why-card:hover {
+    transform: none;
+  }
+  
+  .architecture-card:hover {
+    transform: none;
+  }
+  
+  .stat-card:hover {
+    transform: none;
+  }
+  
+  .impact-card:hover {
+    transform: none;
+  }
+  
+  .cta-button:hover {
+    transform: none;
+  }
+  
+  .global-map:hover {
+    transform: none;
+  }
+  
+  .global-map:hover .global-map-image {
+    transform: none;
+  }
+  
+  .heritage-card:hover .heritage-image-bg {
+    transform: none;
+  }
+  
+  .philosophy-tab:hover {
+    transform: none;
+  }
+  
+  .leadership-card:hover {
+    transform: none;
+  }
+}

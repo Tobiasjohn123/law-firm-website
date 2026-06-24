@@ -113,6 +113,7 @@ const Hero = () => {
   const cardRef = useRef(null)
   const navigate = useNavigate()
 
+  // ─── SLIDES WITH UNIQUE CTAs (2 Slides Only) ──────────
   const slides = [
     {
       id: 0,
@@ -140,19 +141,7 @@ const Hero = () => {
       cardTitle: 'Global Litigation Leaders',
       cardText: 'Over $14B recovered for clients across 60+ jurisdictions worldwide.',
     },
-    {
-      id: 2,
-      titleLine1: 'Preserving',
-      titleGold: 'Generational Wealth',
-      titleLine2: 'For Legacy',
-      description: 'Bespoke legal structures for high-net-worth families seeking absolute discretion and security across generations.',
-      ctaPrimary: 'Private Advisory',
-      ctaSecondary: 'Contact Counsel',
-      bgImage: 'https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?w=1600&q=80',
-      cardIcon: '🔐',
-      cardTitle: 'Discreet & Bespoke',
-      cardText: 'Absolute confidentiality and custom legal architecture for legacy families.',
-    },
+    // Slide 2 REMOVED - No more duplicates!
   ]
 
   const handleIntroDone = () => {
@@ -286,24 +275,24 @@ const Hero = () => {
   // ─── HANDLE PRIMARY BUTTON CLICK ──────────────
   const handlePrimaryClick = () => {
     const primary = slides[currentSlide].ctaPrimary
-    if (primary === 'Schedule Consultation' || primary === 'Private Advisory') {
+    
+    if (primary === 'Schedule Consultation') {
       navigate('/contact')
     } else if (primary === 'View Case Results') {
       navigate('/case-results')
     }
   }
 
-// ─── HANDLE SECONDARY BUTTON CLICK ──────────────
-const handleSecondaryClick = () => {
-  const secondary = slides[currentSlide].ctaSecondary
-  if (secondary === 'Our Expertise') {
-    navigate('/practice-areas')  // ← Navigate to the page
-  } else if (secondary === 'Meet Our Team') {
-    navigate('/attorneys')       // ← Will work when page exists
-  } else if (secondary === 'Contact Counsel') {
-    navigate('/contact')
+  // ─── HANDLE SECONDARY BUTTON CLICK ──────────────
+  const handleSecondaryClick = () => {
+    const secondary = slides[currentSlide].ctaSecondary
+    
+    if (secondary === 'Our Expertise') {
+      navigate('/practice-areas')
+    } else if (secondary === 'Meet Our Team') {
+      navigate('/attorneys')
+    }
   }
-}
 
   return (
     <>
